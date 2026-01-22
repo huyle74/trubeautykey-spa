@@ -1,6 +1,7 @@
 .header {
-  background-color: #fff;
+  background-color: var(--primary-color);
   border-bottom: 1px solid #e5e5e5;
+  color: white;
   padding: 1rem 0;
 }
 
@@ -16,7 +17,7 @@
 .logo {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #333;
+  color: white;
 }
 
 .nav {
@@ -25,10 +26,46 @@
 }
 
 .nav a {
-  color: #666;
+  color: white;
   transition: color 0.3s ease;
+  font-size: 1.2rem;
+  border-bottom: transparent 1px solid;
+  transition: 0.3s ease;
 }
 
 .nav a:hover {
-  color: #333;
+  color: white;
+  border-bottom: 1px solid white;
+}
+.serviceItem {
+  /* margin-bottom: 1.5rem; */
+  position: relative;
+}
+.serviceList {
+  display: none;
+  position: absolute;
+  top: 100%;
+  background-color: #a75057;
+  /* color: black; */
+  padding: 1rem 2rem;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  transition: 0.3s ease;
+  width: max-content;
+  border-top: 1px solid white;
+}
+.serviceList div {
+  margin-bottom: 1rem;
+}
+.serviceItem:hover .serviceList {
+  display: block;
+}
+.serviceProduct {
+  transition: 0.2s ease;
+  list-style-type: none;
+  margin: 1rem 0;
+}
+.serviceProduct:hover {
+  transform: translateX(10px);
+  list-style-type: disc;
 }

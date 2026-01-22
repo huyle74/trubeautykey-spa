@@ -17,3 +17,8 @@ Static Next.js Website
 
 ## Project Details
 This is a static Next.js website for trubeautykey-spa using modern best practices with App Router for static site generation.
+
+3 main color palettes:
+#a75057
+#d9b891
+#e9dac9

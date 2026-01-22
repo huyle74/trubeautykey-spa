@@ -1,14 +1,13 @@
-/* CSS Variables */
 :root {
-  --primary-color: #8b7355;
-  --secondary-color: #c4a57b;
+  --primary-color: #a75057;
+  --secondary-color: #d9b891;
+  --tertiary-color: #e9dac9;
   --text-primary: #333;
   --text-secondary: #666;
   --background: #fff;
   --border-color: #e5e5e5;
   --transition: all 0.3s ease;
 }
-
 /* Container */
 .container {
   max-width: 1200px;
