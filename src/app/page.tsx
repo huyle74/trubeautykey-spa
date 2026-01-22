@@ -1,0 +1,14 @@
+import styles from './page.module.css'
+
+export default function Home() {
+  return (
+    <main className={styles.main}>
+      <div className={styles.container}>
+        <h1 className={styles.title}>TruBeauty Key Spa</h1>
+        <p className={styles.description}>
+          Welcome to your premium spa and beauty destination
+        </p>
+      </div>
+    </main>
+  )
+}
