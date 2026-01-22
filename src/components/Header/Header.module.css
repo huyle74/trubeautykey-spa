@@ -30,13 +30,87 @@
   transition: color 0.3s ease;
   font-size: 1.2rem;
   border-bottom: transparent 1px solid;
-  transition: 0.3s ease;
+  /* transition: 0.3s ease; */
+  display: flex;
+  gap: 5px;
+  /* border: 1px solid white; */
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
 }
 
-.nav a:hover {
-  color: white;
-  border-bottom: 1px solid white;
+/* Wrapper for animation */
+.navLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.2s ease;
+  /* border: 1px solid rgb(5, 17, 245); */
+  text-align: center;
 }
+
+/* Default state */
+.nav a .navLink {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* On hover: slide up and fade out */
+.nav a:hover .navLink {
+  transform: translateY(-100%);
+  opacity: 1;
+}
+
+/* Duplicate content positioned below */
+.navLinkClone {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  opacity: 0.7;
+  color: white;
+}
+
+/* Default state for clone */
+.nav a .navLinkClone {
+  transform: translateY(0);
+  /* opacity: 1; */
+}
+
+/* On hover:  slide clone up from bottom */
+.nav a:hover .navLinkClone {
+  transform: translateY(-100%);
+  /* opacity: 0.9; */
+}
+
+/* On unhover: reverse animation */
+.nav a:not(:hover) .navLink {
+  transform: translateY(0);
+  /* opacity: 1; */
+}
+
+.nav a:not(:hover) .navLinkClone {
+  transform: translateY(0);
+  /* opacity: 0; */
+}
+
+.linkPlusSymbol {
+  transition: 0.5s ease;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  justify-content: center;
+  /* border: 1px solid white; */
+}
+.nav a:hover .linkPlusSymbol {
+  transform: rotate(180deg);
+}
+
 .serviceItem {
   /* margin-bottom: 1.5rem; */
   position: relative;

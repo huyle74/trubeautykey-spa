@@ -1,5 +1,7 @@
+"use client";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer";
+import Chat from "@/components/Chat/Chat";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -15,6 +17,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
+      <Chat />
     </div>
   );
 }
