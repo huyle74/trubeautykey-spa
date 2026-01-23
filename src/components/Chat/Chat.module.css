@@ -2,7 +2,8 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  z-index: 1000;
+  z-index: 10;
+  /* border: #ffffff solid 1px; */
 }
 
 .chatOption {
@@ -14,8 +15,31 @@
 
 .chatMenu {
   transition:
-    opacity 0.3s ease,
+    height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
     transform 0.3s ease;
+  overflow: hidden;
+  /* border: 1px wheat solid; */
+  position: relative;
+  transform: translate(-10px, 50px);
+  margin-left: auto;
+}
+
+.chatMenu > :first-child {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.chatMenu > :nth-child(2) {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.chatMenu > :last-child {
+  position: absolute;
+  bottom: 0px;
+  left: 0;
+  z-index: 100;
 }
 
 .chatButton {
@@ -29,9 +53,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-left: auto;
   transition:
     transform 0.2s ease,
     background-color 0.2s ease;
+}
+
+.chatButton svg {
+  width: 28px;
+  height: 28px;
+  color: #ffffff;
+  transition:
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .chatButton:hover {

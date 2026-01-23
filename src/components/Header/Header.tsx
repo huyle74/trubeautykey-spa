@@ -49,6 +49,7 @@ export default function Header() {
             </div>
             <div className={styles.linkPlusSymbol}>{plusSymbolStyle}</div>
           </a>
+          <div className={styles.bookButton}>Book Now</div>
         </nav>
       </div>
     </header>

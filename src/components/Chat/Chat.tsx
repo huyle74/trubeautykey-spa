@@ -1,20 +1,55 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import styles from "./Chat.module.css";
-import { instagramIcon, facebookIcon } from "./icon";
+import { instagramIcon, facebookIcon, phoneIcon } from "./icon";
 
 const Chat = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const chatButtonRef = useRef<HTMLDivElement>(null);
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
   };
 
+  const handleMouseEnter = () => {
+    setIsOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsOpen(false);
+  };
+
+  const handleClickOutside = (event: MouseEvent) => {
+    const target = event.target as Node;
+    const chatContainer = chatButtonRef.current;
+    console.log("Hover outside chat:", target, chatContainer);
+    if (chatContainer && !chatContainer.contains(target) && isOpen) {
+      setIsOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    const chatContainer = chatButtonRef.current;
+
+    if (chatContainer) {
+      chatContainer.addEventListener("mouseenter", handleMouseEnter);
+      chatContainer.addEventListener("mouseleave", handleMouseLeave);
+    }
+
+    return () => {
+      if (chatContainer) {
+        chatContainer.removeEventListener("mouseenter", handleMouseEnter);
+        chatContainer.removeEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+  }, []);
+
+  const chatBoxStyles = isOpen
+    ? { height: "130px", width: "130px" }
+    : { height: 0, width: 0 };
+
   return (
-    <div className={styles.chatContainer}>
-      <div
-        className={styles.chatMenu}
-        style={isOpen ? { display: "block" } : { display: "none" }}
-      >
+    <div className={styles.chatContainer} ref={chatButtonRef}>
+      <div className={styles.chatMenu} style={chatBoxStyles}>
         <a
           href="https://www.instagram.com/trubeautykey/"
           target="_blank"
@@ -23,6 +58,14 @@ const Chat = () => {
           aria-label="Contact us on Instagram"
         >
           {instagramIcon}
+        </a>
+        <a
+          href="tel:+14083485603"
+          rel="noopener noreferrer"
+          className={styles.chatOption}
+          aria-label="Contact us on via Phone"
+        >
+          {phoneIcon}
         </a>
         <a
           href="https://www.facebook.com/people/TruBeauty-Key/61567611012942/"

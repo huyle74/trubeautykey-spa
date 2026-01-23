@@ -1,7 +1,7 @@
 :root {
   --primary-color: #a75057;
   --secondary-color: #d9b891;
-  --tertiary-color: #e9dac9;
+  --tertiary-color: #f5ebdf;
   --text-primary: #333;
   --text-secondary: #666;
   --background: #fff;
@@ -49,3 +49,4 @@
 .card:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+

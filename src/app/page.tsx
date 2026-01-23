@@ -3,6 +3,7 @@ import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer";
 import Chat from "@/components/Chat/Chat";
 import styles from "./page.module.css";
+import BookingForm from "@/components/BookingForm/BookingForm";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
             Welcome to your premium spa and beauty destination
           </p>
         </div>
+        <BookingForm />
       </main>
       <Footer />
       <Chat />
