@@ -1,9 +1,9 @@
 "use client";
-import Header from "@/components/Header/Header";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Chat from "@/components/Chat/Chat";
+import Chat from "@/components/Chat";
 import styles from "./page.module.css";
-import BookingForm from "@/components/BookingForm/BookingForm";
+import BookingForm from "@/components/BookingForm";
 
 export default function Home() {
   return (

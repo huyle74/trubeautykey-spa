@@ -1,0 +1,180 @@
+.modal {
+  /* border: 1px solid #000000; */
+  border: none;
+  padding: 0;
+  margin: 0;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    display 0.3s allow-discrete;
+}
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+/* Closing state */
+.modal:not([open]) {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.container {
+  margin: auto;
+  /* border: 1px rgb(255, 255, 255) solid; */
+  height: max-content;
+  width: 90%;
+  margin-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.title {
+  font-size: 2rem;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+.closeButton {
+  position: sticky;
+  width: fit-content;
+  margin-left: auto;
+  top: 10px;
+  right: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background-color: transparent;
+  color: white;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border: 2px solid white;
+  z-index: 1100;
+  border-radius: 10px;
+  transition:
+    color 0.3s,
+    box-shadow 0.3s,
+    border 0.3s;
+}
+.closeButton:hover {
+  color: var(--secondary-color);
+  box-shadow: 0 0 3px var(--secondary-color);
+  border: 2px solid var(--secondary-color);
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* padding: 2rem; */
+  overflow-y: auto;
+  /* height: calc(100% - 80px); */
+  height: 100%;
+  gap: 10px;
+  margin-top: 1rem;
+  /* border: red solid 1px; */
+}
+
+.serviceItemContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  /* border: white 1px solid; */
+  position: relative;
+  overflow: hidden;
+}
+
+.serviceItemContainer:hover .serviceItemTitle {
+  background-color: var(--primary-color);
+  /* border: var(--primary-color) 1px solid; */
+  width: 100%;
+}
+
+.serviceItemInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.serviceItemDescription {
+  color: white;
+  top: 10%;
+  position: absolute;
+  /* border: 1px solid white; */
+  width: 90%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.serviceItemContainer:hover .serviceItemDescription {
+  opacity: 1;
+}
+
+.serviceItemTitle {
+  color: white;
+  position: absolute;
+  bottom: 5%;
+  /* border: white 1px solid; */
+  padding: 0.5rem 1rem;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition:
+    background-color 0.3s,
+    border 0.3s,
+    width 0.3s ease;
+  min-width: fit-content;
+  width: 100%;
+  z-index: 10;
+}
+
+.serviceItemImage {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition:
+    filter 0.3s,
+    transform 0.3s ease;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.05);
+}
+.serviceItemContainer:hover .serviceItemImage {
+  filter: brightness(70%);
+  transform: scale(1);
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .serviceItemContainer {
+    height: 150px;
+  }
+  .serviceItemTitle {
+    font-size: 1rem;
+  }
+  .serviceItemDescription {
+    height: 70px;
+    overflow-y: hidden;
+    font-size: 0.9rem;
+  }
+  .closeButton {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+    background-color: black;
+  }
+}

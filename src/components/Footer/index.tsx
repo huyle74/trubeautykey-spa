@@ -10,7 +10,7 @@ export default function Footer() {
         </div>
         <div style={{ marginTop: "1rem" }}>
           <h4>Where Beauty awaits</h4>
-          <p>Email: contact@trubeautykeyspa.com</p>
+          <p>Email: trubeautykey@gmail.com</p>
           <p>
             Phone: <a href="tel:+14083485603">(+1) 408-348-5603</a>
           </p>
@@ -27,6 +27,7 @@ export default function Footer() {
           reserved.
         </p>
       </div>
+      <div className={styles.title}>TruBeauty Key</div>
     </footer>
   );
 }

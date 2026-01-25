@@ -4,16 +4,44 @@
   border-top: 1px solid #e5e5e5;
   padding: 2rem 0;
   margin-top: auto;
+  display: flex;
 }
 
 .container {
   max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  /* text-align: center; */
-  /* color: #666; */
+  width: 30%;
+  padding: 0 4rem;
+  /* border: 1px solid white; */
 }
 .copyright {
   font-size: 0.8rem;
   margin-top: 2rem;
+}
+
+.title {
+  width: 70%;
+  /* border: white 1px solid; */
+  font-size: 150px;
+  text-align: center;
+  /* font-weight: 700; */
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+@media screen and (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    padding-bottom: 6rem;
+  }
+  .container {
+    padding: 0 2rem;
+    width: 100%;
+  }
+  .title {
+    width: 100%;
+    font-size: 50px;
+    justify-content: center;
+    margin-top: 3rem;
+  }
 }
