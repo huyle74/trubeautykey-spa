@@ -1,4 +1,5 @@
 import styles from "./Footer.module.css";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -6,7 +7,7 @@ export default function Footer() {
       <div className={styles.container}>
         <div>
           <h3>TruBeauty Key</h3>
-          <p>Your premium spa and beauty destination</p>
+          <p>Unlock the Glow within</p>
         </div>
         <div style={{ marginTop: "1rem" }}>
           <h4>Where Beauty awaits</h4>
@@ -23,11 +24,17 @@ export default function Footer() {
           </a>
         </div>
         <p className={styles.copyright}>
-          &copy; {new Date().getFullYear()} TruBeauty Key Spa. All rights
-          reserved.
+          &copy; 2025 TruBeauty Key. All rights reserved.
         </p>
       </div>
-      <div className={styles.title}>TruBeauty Key</div>
+      <div className={styles.title}>
+        <Image
+          src="https://trubeautykey.com/images/logo_banner_white.png"
+          alt="TruBeauty Key"
+          width={900}
+          height={250}
+        />
+      </div>
     </footer>
   );
 }

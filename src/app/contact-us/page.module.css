@@ -1,5 +1,3 @@
-.body {
-}
 .container {
   min-height: 100vh;
   /* border: 1px solid #ff0000; */
@@ -10,7 +8,8 @@
 .formContainer {
   /* border: #ff0000 2px solid; */
   width: 50%;
-  padding: 2rem;
+  padding: 2rem 2rem;
+  margin-bottom: auto;
 }
 .formContainer h2 {
   text-align: center;
@@ -45,11 +44,17 @@
 .InfoDetailContainer {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  /* border: rgb(0, 17, 255) 1px solid; */
+  width: 80%;
+  min-width: fit-content;
   /* gap: 1rem; */
 }
 .InfoItem {
-  /* border: black 1px solid; */
+  display: flex;
+  /* border: rgb(255, 0, 208) 1px solid; */
   padding: 1rem 0;
+  flex-direction: column;
+  width: 100%;
 }
 .InfoItem p {
   font-weight: 700;
@@ -66,6 +71,14 @@
   color: black;
   font-weight: 400;
 }
+
+.LinkContainer:hover {
+  cursor: pointer;
+}
+.LinkContainer:hover .LineImage {
+  width: 110%;
+}
+
 .LineImage {
   position: absolute;
   left: 0;
@@ -75,8 +88,36 @@
   height: 3px;
   object-fit: cover;
   margin-top: 3px;
+  transition: width 0.2s ease;
   /* border: 1px solid #000000; */
 }
+.WorkingHoursContainer {
+  margin-top: 0.5rem;
+  /* border: 1px solid black; */
+  width: 100%;
+}
+.WorkingHoursContainer p {
+  margin-bottom: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.WorkingHoursContainer p span {
+  margin-right: 1rem;
+}
+
+.WorkingHoursContainer p span:first-child {
+  color: rgb(63, 63, 63);
+  font-weight: 700;
+}
+
+.ContactInfoContainer {
+  /* border: 1px solid red; */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 .Map {
   width: 40vw;
   height: 450px;
@@ -89,6 +130,9 @@
   .container {
     flex-direction: column;
   }
+  .InfoItem {
+    padding: 0.6rem 0;
+  }
   .title {
     font-size: 50px;
     padding-left: 1rem;
@@ -100,7 +144,13 @@
   .InfoContainer {
     width: 90%;
     margin-bottom: 100px;
+    margin-top: 1rem;
     padding-left: 0rem;
+  }
+  .InfoDetailContainer {
+    width: 100%;
+    grid-template-columns: 1fr;
+    padding-left: 1rem;
   }
   .Map {
     width: 90vw;

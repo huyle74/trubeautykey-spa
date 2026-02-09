@@ -3,8 +3,8 @@ import "@/styles/common.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TruBeauty Key Spa",
-  description: "Premium spa and beauty services",
+  title: "TruBeauty Key",
+  description: "Premium beauty services",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon. ico",

@@ -3,16 +3,32 @@
   --secondary-color: #d9b891;
   --tertiary-color: #f5ebdf;
   --text-primary: #333;
-  --text-secondary: #666;
+  --text-secondary: #a75057;
+  --text-background-gold: #ffd700;
   --background: #fff;
   --border-color: #e5e5e5;
   --transition: all 0.3s ease;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+  /* overflow-y: auto; */
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
 }
 /* Container */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+::selection {
+  background-color: #ffd700;
+  color: #000;
 }
 
 /* Buttons */

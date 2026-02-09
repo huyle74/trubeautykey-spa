@@ -7,6 +7,7 @@ interface BookingFormData {
   email: string;
   phone: string;
   date: string;
+  message: string;
   time: string | null;
   guests: number;
 }
@@ -18,6 +19,7 @@ export default function BookingForm() {
     phone: "",
     date: "",
     time: null,
+    message: "",
     guests: 1,
   });
   const [submitted, setSubmitted] = useState<boolean>(false);
@@ -33,12 +35,12 @@ export default function BookingForm() {
   };
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // console.log("Booking Submitted:", formData);
 
     const newFormData = new FormData();
     newFormData.append("entry.554490121", formData.name);
     newFormData.append("entry.1054477574", formData.email);
     newFormData.append("entry.628842537", formData.phone);
+    newFormData.append("entry.242486655", formData.message); //message field
 
     //get date parts
     const dayjsDate = new Date(formData.date);
@@ -66,7 +68,6 @@ export default function BookingForm() {
     };
     fetch(googleFormBaseUrl, requestOptions)
       .then((response) => {
-        // console.log("Google Forms response:", response);
         const result = response;
         console.log("Form submission result:", result);
         setSubmitted(true);
@@ -77,7 +78,7 @@ export default function BookingForm() {
   };
 
   return (
-    <div className={styles.formContainer}>
+    <div className={styles.formContainer} id="booking_form">
       {!submitted && (
         <form onSubmit={handleSubmit} className={styles.bookingForm}>
           <label>
@@ -129,6 +130,15 @@ export default function BookingForm() {
               value={formData.time || ""}
               onChange={handleChange}
               required
+            />
+          </label>
+          <label>
+            Message:
+            <input
+              type="text"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
             />
           </label>
           <label>

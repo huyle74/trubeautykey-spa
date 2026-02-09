@@ -1,24 +1,447 @@
+.pageContainer {
+  position: relative;
+  overflow: visible;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* border: red solid 2px; */
+  min-height: 100vh;
+  height: 100%;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.pageContainer::-webkit-scrollbar {
+  display: none;
+}
+.headerContainer {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  /* border: red solid 2px; */
+  background-color: transparent;
+  overflow: visible;
+  anchor-name: --header-container;
+}
+
 .main {
   min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 2rem;
   flex-direction: column;
+  /* height: 2000px; */
 }
 
 .container {
+  height: auto;
+  width: 100%;
+  min-height: 100vh;
+  margin-bottom: auto;
+}
+.BannerContainer {
+  width: 100%;
+  height: 95vh;
+  background-color: transparent;
+  /* border: 2px red solid; */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  right: 0;
+  border-radius: 0 0 90% 90% / 0 0 10% 10%;
+  overflow: hidden;
+  color: white;
+  /* color: var(--text-background-gold); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  anchor-name: --bannerContainer;
+}
+.bannerText em {
+  font-size: 5rem;
+}
+.BannerContainer div {
+  /* border: 1px white solid; */
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+.BannerContainer h1 {
+  /* border: white solid 2px; */
+  width: 60%;
   text-align: center;
-  max-width: 800px;
+  font-size: 3.5rem;
+}
+.BannerContainer h1 em {
+  font-weight: 200;
+}
+.BannerContainer p {
+  /* border: white solid 2px; */
+  width: 70%;
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 1rem;
+  font-weight: 300;
+}
+.bannerImage {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  filter: brightness(0.3);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  right: 0;
+  transition: all 0.5s ease;
 }
 
-.title {
+.infoContainer {
+  width: 100%;
+  margin: 0rem auto;
+  /* border: black 1px solid; */
+  height: max-content;
+  padding-bottom: 2rem;
+}
+.infoContainer h2 {
   font-size: 3rem;
-  margin-bottom: 1rem;
-  color: #333;
+  width: 50%;
+  margin: 0 auto;
+  text-align: center;
+  /* border: black 1px solid; */
+}
+.infoContainer h2 em {
+  font-weight: 200;
+}
+.infoContainer p {
+  /* border: rgb(255, 0, 0) 1px solid; */
+  width: 50%;
+  margin: 1rem auto;
+  text-align: center;
+  font-weight: 300;
 }
 
-.description {
-  font-size: 1.25rem;
-  color: #666;
+.info {
+  margin-top: 4rem;
+  /* border: red solid 2px; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  height: 100vh;
+}
+.info img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.firstInfo,
+.secondInfo {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.firstInfo {
+  width: 60%;
+  padding-left: 10vw;
+  /* border: red solid 2px; */
+}
+.firstInfo h2 {
+  /* border: red solid 2px; */
+  position: absolute;
+  top: 2%;
+  left: 3vw;
+  z-index: 100;
+  width: 60%;
+  text-align: center;
+  color: black;
+}
+.firstInfo img {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 100%;
+  border-radius: 720px;
+}
+
+.secondInfo {
+  width: 40%;
+  /* border: red solid 2px; */
+  padding-right: 10vw;
+  flex-direction: column;
+}
+
+.secondInfo img {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60%;
+  height: auto;
+  border-radius: 720px;
+  right: 10vw;
+  anchor-name: --secondInfoImage;
+}
+.secondInfo div {
+  position: absolute;
+  position-anchor: --secondInfoImage;
+  top: calc(anchor(bottom) + 30px);
+}
+.secondInfo h2 {
+  font-size: 2rem;
+  text-align: end;
+  /* border: red solid 2px; */
+  width: 100%;
+}
+.secondInfo h2 br {
+  display: none;
+}
+.secondInfo p {
+  /* border: red solid 2px; */
+  text-align: end;
+  width: 100%;
+  padding-left: 2rem;
+}
+.LearnMoreButton {
+  border: 1px var(--text-background-gold) solid;
+  background-color: var(--text-background-gold);
+  float: right;
+  padding: 1rem 2rem;
+  color: black;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  margin-top: 1rem;
+}
+.LearnMoreButton:hover {
+  background-color: rgb(49, 49, 49);
+  color: var(--text-background-gold);
+}
+
+.thirdInfo {
+  margin-top: 40px;
+  display: flex;
+  /* border: red solid 2px; */
+}
+.thirdInfoContent {
+  /* border: red solid 2px; */
+  padding-left: 10vw;
+}
+.thirdInfoContent div {
+  padding: 0.5rem 1rem;
+  background-color: var(--text-background-gold);
+  width: max-content;
+}
+.thirdInfoContent h2 {
+  /* border: red solid 2px; */
+  width: 100%;
+  text-align: start;
+  margin-top: 1rem;
+}
+.thirdInfoContent p {
+  /* border: red solid 2px; */
+  width: 80%;
+  text-align: start;
+  margin-top: 1rem;
+  float: left;
+}
+.ShowDetailsButton {
+  border: 1px var(--text-background-gold) solid;
+  background-color: var(--text-background-gold);
+  color: black;
+  float: right;
+  padding: 1rem 2rem;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  margin-top: 1rem;
+  float: left;
+}
+.ShowDetailsButton:hover {
+  background-color: rgb(49, 49, 49);
+  color: var(--text-background-gold);
+}
+
+.thirdInfo img {
+  width: 40vw;
+  height: 80vh;
+  object-fit: cover;
+  border-top-left-radius: 720px;
+  border-bottom-left-radius: 720px;
+}
+.bookingFormContainer {
+  margin: 40px 0;
+  display: flex;
+}
+.bookingForm {
+  padding-left: 6rem;
+  width: 50%;
+  height: auto;
+  /* border: red solid 2px; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.bookingForm h2 {
+  padding: 1rem 4rem;
+  width: max-content;
+  margin-bottom: 1rem;
+  background-image: url(https://trubeautykey.com/images/background-yellow-for-text.png);
+  background-size: cover; /* Makes image cover entire div */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat;
+}
+.bookingInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* border: red solid 2px; */
+}
+.bookingInfo h2 {
+  font-size: 4rem;
+}
+.bookingInfo span {
+  font-size: 1rem;
+  font-weight: 300;
+  width: 70%;
+  text-align: center;
+  margin-bottom: 2rem;
+  /* border: red solid 2px; */
+}
+
+@media screen and (max-width: 768px) {
+  .main {
+    display: block;
+    height: auto;
+    /* border: red solid 2px; */
+  }
+  .pageContainer {
+    /* height: 100%; */
+    /* min-height: 0px; */
+    /* border: red solid 2px; */
+  }
+  .headerContainer {
+    anchor-name: --header-container;
+  }
+  .container {
+    height: calc(45vh - 83px);
+    min-height: 20vh;
+
+    display: block;
+    margin-bottom: 0rem;
+    /* border: rgb(9, 255, 0) solid 2px; */
+  }
+  .BannerContainer {
+    height: 45vh;
+    border-radius: 0px;
+    z-index: -1;
+    /* border: rgb(93, 0, 255) solid 2px; */
+  }
+  .bannerTextContainer {
+    margin-top: 3rem;
+  }
+  .bannerImage {
+    height: 45vh;
+  }
+  .BannerContainer h1 {
+    width: 90%;
+    font-size: 1rem;
+  }
+  .BannerContainer p {
+    width: 90%;
+    font-size: 0.9rem;
+  }
+  .bannerText em {
+    font-size: 2rem;
+  }
+  .infoContainer {
+    margin-top: 20px;
+    /* border: rgb(251, 255, 0) solid 2px; */
+    height: 100%;
+    z-index: 1000;
+    padding-bottom: 0rem;
+  }
+  .infoContainer h2 {
+    width: 90%;
+    font-size: 2rem;
+  }
+  .infoContainer p {
+    width: 90%;
+    font-size: 0.9rem;
+  }
+  .info {
+    flex-direction: column;
+    /* height: max-content; */
+    height: 145vh;
+    min-height: 100%;
+  }
+  .firstInfo {
+    width: 100%;
+    /* border: rgb(0, 4, 255) solid 2px; */
+    height: 60vh;
+    /* margin-bottom: 60px; */
+  }
+  .firstInfo img {
+    width: 90%;
+    height: 100%;
+    border-radius: 90px;
+  }
+  .firstInfo h2 {
+    top: -7%;
+    left: 0;
+  }
+  .secondInfo {
+    padding-right: 0;
+    /* border: red solid 2px; */
+    width: 100%;
+    margin-top: 20px;
+    height: fit-content;
+    /* display: block; */
+  }
+  .secondInfo img {
+    position: relative;
+    width: 90%;
+    /* margin: 0 auto; */
+    right: 0;
+    /* border: black solid 2px; */
+  }
+  .secondInfo div {
+    position: relative;
+  }
+  .LearnMoreButton {
+    margin-top: 0rem;
+    /* float: none; */
+    margin-right: 5%;
+  }
+  .thirdInfo {
+    /* border: 2px rgb(255, 0, 246) solid; */
+    /* margin-top: 20px; */
+  }
+  .thirdInfo img {
+    height: 30vh;
+  }
+  .thirdInfoContent {
+    /* border: red solid 2px; */
+  }
+  .thirdInfoContent p {
+    width: 100%;
+  }
+  .bookingFormContainer {
+    flex-direction: column-reverse;
+  }
+  .bookingForm {
+    width: 100%;
+    padding: 1rem;
+  }
+  .bookingInfo span {
+    margin-bottom: 1rem;
+    width: 90%;
+  }
 }

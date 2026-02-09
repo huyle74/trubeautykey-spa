@@ -22,34 +22,75 @@ export default function ContactUs() {
         <div className={styles.InfoContainer}>
           <h1>Where you find us</h1>
           <div className={styles.InfoDetailContainer}>
-            <div className={styles.InfoItem}>
-              <p>Phone</p>
-              <a href="tel:+14083485603" className={styles.LinkContainer}>
-                <p>(+1) 408-348-5603</p> <ImageLine />
-              </a>
+            <div className={styles.ContactInfoContainer}>
+              <div className={styles.InfoItem}>
+                <p>Phone</p>
+                <a href="tel:+14083485603" className={styles.LinkContainer}>
+                  <p>(+1) 408-348-5603</p> <ImageLine />
+                </a>
+              </div>
+              <div className={styles.InfoItem}>
+                <p>Email</p>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=trubeautykey@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.LinkContainer}
+                >
+                  <p>trubeautykey@gmail.com</p>
+                  <ImageLine />
+                </a>
+              </div>
+              <div className={styles.InfoItem}>
+                <p>Address</p>
+                <a
+                  href="https://maps.app.goo.gl/kcXjyKE21gHC5Dyc7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.LinkContainer}
+                >
+                  <p>San Jose, CA 95122</p>
+                  <ImageLine />
+                </a>
+              </div>
             </div>
             <div className={styles.InfoItem}>
-              <p>Email</p>
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=trubeautykey@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.LinkContainer}
-              >
-                <p>trubeautykey@gmail.com</p>
-                <ImageLine />
-              </a>
-            </div>
-            <div className={styles.InfoItem}>
-              <p>Address</p>
-              <a
-                href="https://maps.app.goo.gl/kcXjyKE21gHC5Dyc7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.LinkContainer}
-              >
-                <p>San Jose, CA 95122</p>
-                <ImageLine />
+              <p>Working Hours</p>
+              <a className={styles.LinkContainer}>
+                <div className={styles.WorkingHoursContainer}>
+                  <p>
+                    <span>Monday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                  <p>
+                    <span>Tuesday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                  <p>
+                    <span>Tuesday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                  <p>
+                    <span>Wednesday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                  <p>
+                    <span>Thursday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                  <p>
+                    <span>Friday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                  <p>
+                    <span>Saturday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                  <p>
+                    <span>Sunday</span>
+                    <span>10:30 AM - 6:00 PM</span>
+                  </p>
+                </div>
               </a>
             </div>
           </div>
@@ -66,7 +107,7 @@ export default function ContactUs() {
           </div>
 
           <p className={styles.InfoItem} style={{ fontSize: "0.9rem" }}>
-            &copy; {new Date().getFullYear()} TruBeauty Key Spa. All rights
+            &copy; 2025 TruBeauty Key. All rights
             reserved.
           </p>
         </div>

@@ -14,39 +14,40 @@ export default function AboutUs() {
       <div className={styles.container}>
         <h1>
           <Image
-            width={200}
-            height={300}
+            width={100}
+            height={200}
             src={"https://trubeautykey.com/images/key.png"}
             alt="Logo-key"
           />
-          About <span>TruBeauty Key</span>
+          <span>TruBeauty Key</span>
         </h1>
         <p className={styles.intro}>
-          Located in San Jose, CA 95122, <span>TruBeauty Key</span> is a modern
-          spa dedicated to unlocking your natural beauty through advanced,
-          non-invasive aesthetic treatments. We offer a peaceful, welcoming
-          space where self-care, confidence, and visible results come together.
+          <span>TruBeauty Key</span> Because we believe true beauty begins with
+          being yourself.
         </p>
         <p className={styles.intro}>
-          At <span>TruBeauty Key</span>, we specialize in a wide range of skin
-          and body treatments, including Nano Plasma, Freckles Removal, Moles
-          Removal, Skin Tags Removal, Tattoo Removal, Laser Hair Removal,
-          Facelift treatments, Liposonix, Scar Treatments, Chemical Peels,
-          Hyperpigmentation and Pigmentation Treatments, Brightening Intimate
-          Areas, Skin Rejuvenation, and Lips Rejuvenation. Each service is
-          thoughtfully designed to address individual concerns while maintaining
-          the highest standards of comfort and care.
+          At <span>TruBeauty Key</span>, our mission is to bring each client a
+          beauty that is natural, authentic, and lasting. Beauty is not about
+          becoming someone else, but about Be Your True Self — still you, just
+          more radiant, confident, and deeply in love with who you are.
         </p>
         <p className={styles.intro}>
-          Our experienced professionals take a personalized approach, using
-          modern technology and proven techniques to deliver safe, effective
-          results tailored to each client’s needs. Whether you are seeking
-          rejuvenation, correction, or long-term skin care solutions, TruBeauty
-          Key is here to support your beauty journey.
+          We believe every woman holds her own unique key — the key to unlocking
+          healthy, youthful skin and a glow that shines from within.
         </p>
         <p className={styles.intro}>
-          We are proud to serve the San Jose community and look forward to
-          helping you look and feel your best.
+          <span>TruBeauty Key</span> is built on truthfulness — truthful to
+          ourselves and to every client. Each treatment is delivered with
+          professionalism and care, where safety and natural results come first.
+        </p>
+        <p className={styles.intro}>
+          We don’t follow artificial trends or exaggerated transformations.
+          Instead, TruBeauty Key walks with you on a journey of nurturing
+          healthy skin, balanced beauty, and lasting confidence.
+        </p>
+        <p className={styles.intro}>
+          <span>TruBeauty Key</span> – Unlock the Glow Within. <br /> Reveal
+          your natural beauty, gently and honestly.
         </p>
       </div>
       <Chat />

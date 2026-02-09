@@ -1,16 +1,22 @@
 .header {
   background-color: var(--primary-color);
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   /* border-bottom: 1px solid #e5e5e5; */
   color: white;
   padding: 1rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0px;
+  z-index: 100;
 }
 
 .logo {
   font-size: 1.5rem;
   font-weight: 600;
+  /* color: var(--text-primary); */
   color: white;
   width: 30%;
   text-align: center;
@@ -20,11 +26,13 @@
   display: flex;
   gap: 2rem;
   /* border: 1px wheat solid; */
-  width: 40%;
+  width: 50%;
   align-items: center;
+  /* flex-wrap: wrap; */
 }
 
-.nav a {
+.nav a,
+.bookButton {
   color: white;
   transition: color 0.3s ease;
   font-size: 1.2rem;
@@ -149,9 +157,6 @@
   cursor: pointer;
   padding: 0.5rem 1.2rem;
   border: white 2px solid;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   text-align: center;
   font-weight: 700;
   font-size: 1.2rem;
@@ -177,30 +182,35 @@
     /* position: relative; */
     anchor-name: --header-anchor;
     max-width: 768px;
-    overflow-x: hidden;
+    overflow: visible;
   }
   .nav {
     position: absolute;
+    right: 0;
+    top: 100%;
     flex-direction: column;
-    position-anchor: --header-anchor;
-    top: anchor(bottom);
-    right: anchor(right);
-    width: 0;
-    transition: width 0.3s ease-out;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+
+    width: 200px;
     background-color: var(--primary-color);
-    height: 300px;
-    max-height: 300px;
+    height: 330px;
+    max-height: 330px;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    z-index: 100;
+    /* border: white 1px solid; */
+    overflow-y: visible;
+    overflow-x: hidden;
+    z-index: 1000;
   }
 
   .nav a {
     /* color: black; */
+    z-index: 1000;
   }
   .logo {
     z-index: 10;
@@ -217,14 +227,11 @@
     /* border: 1px solid #e5e5e5; */
     margin-left: auto;
     margin-right: 1rem;
-    position: absolute;
     right: 0;
 
-    position-anchor: --header-anchor;
-    top: anchor(top);
+    position: absolute;
     width: 100px;
-    height: calc(anchor(top) + anchor(bottom));
-    bottom: anchor(bottom);
+
     z-index: 1000;
     display: flex;
     z-index: 3;
@@ -238,9 +245,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: auto;
   }
   .bookButton {
-    display: none;
+    /* display: none; */
+    margin-left: 0;
   }
   .logo {
     width: 30%;

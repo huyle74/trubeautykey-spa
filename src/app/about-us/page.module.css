@@ -1,5 +1,5 @@
 .body {
-  background-color: rgb(167, 80, 87, 0.85);
+  background-color: white;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   z-index: -1;
 }
@@ -11,11 +11,11 @@
 
 .container {
   margin: 2rem auto;
-  min-height: 100vh;
+  height: 100%;
   /* border: 1px solid #ff0000; */
-  width: 80%;
+  width: 60%;
   background-color: var(--tertiary-color);
-  padding: 2rem 4rem;
+  padding: 4rem 4rem;
   border-radius: 50px;
 }
 
@@ -34,12 +34,13 @@
   z-index: -1;
   position: absolute;
   top: -50%;
-  left: 25%;
+  left: -14%;
   transform: translate(-50%, -20%);
 }
 
 .container h1 span {
-  color: var(--primary-color);
+  /* color: var(--primary-color); */
+  color: var(--text-secondary);
 }
 
 .intro {
@@ -52,7 +53,8 @@
 
 .intro span {
   font-weight: bold;
-  color: var(--primary-color);
+  /* color: var(--primary-color); */
+  color: var(--text-secondary);
 }
 
 @media screen and (max-width: 768px) {
@@ -66,8 +68,8 @@
     font-size: 2rem;
   }
   .container h1 img {
-    width: 100px;
-    height: auto;
+    width: auto;
+    height: 120px;
   }
   .intro {
     font-size: 1rem;

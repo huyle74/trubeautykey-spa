@@ -1,17 +1,28 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import Image from "next/image";
 import styles from "./Header.module.css";
-import ModalServices from "../ModalServices";
 import Lottie, { LottieRefCurrentProps } from "lottie-react";
 import menuAnimation from "../../animations/menuAnimation.json";
 
-export default function Header() {
+let preventMobileInitWidth = false;
+
+interface HeaderProps {
+  backgroundColor?: string;
+  color?: string;
+}
+
+export default function Header({ backgroundColor, color }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
   const [servicesMenuOpen, setServicesMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth <= 768);
+    const checkMobile = window.innerWidth <= 768;
+    if (checkMobile && !preventMobileInitWidth) {
+      preventMobileInitWidth = true;
+    }
+    setIsMobile(checkMobile);
   }, []);
 
   useEffect(() => {
@@ -27,7 +38,7 @@ export default function Header() {
 
   const lottieRef = useRef<LottieRefCurrentProps>(null);
 
-  const toggleMenu = () => {
+  const toggleMenu = useCallback(() => {
     if (isMobile === false) return;
     const lottie = lottieRef.current;
     if (!lottie) return;
@@ -44,52 +55,116 @@ export default function Header() {
       }
       return !prev;
     });
-  };
+  }, [isMobile]);
+
+  const closeMenu = useCallback(() => {
+    if (!isMobile) return;
+    const lottie = lottieRef.current;
+    if (lottie) {
+      lottie.setSpeed(1.8);
+      lottie.playSegments([120, 240], true);
+    }
+    setIsMenuOpen(false);
+  }, [isMobile]);
 
   useEffect(() => {
+    if (!isMenuOpen) return;
+
     const nav = navRef.current;
     if (!nav) return;
+
+    let touchStartY = 0;
+
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        isMenuOpen &&
-        navRef.current &&
-        !navRef.current.contains(event.target as Node)
-      ) {
-        toggleMenu();
-      }
-    };
-    const handleScrollToClose = () => {
-      if (isMenuOpen) {
-        toggleMenu();
-      }
+      if (isMenuOpen && nav && !nav.contains(event.target as Node)) closeMenu();
     };
 
-    window.addEventListener("scroll", handleScrollToClose);
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+    const handleTouchMove = (e: TouchEvent) => {
+      const touchCurrentY = e.touches[0].clientY;
+      const deltaY = Math.abs(touchCurrentY - touchStartY);
+      if (deltaY > 10) closeMenu();
+    };
+
+    document.addEventListener("touchstart", handleTouchStart, {
+      passive: true,
+    });
+    document.addEventListener("touchmove", handleTouchMove, { passive: true });
+
     document.addEventListener("click", handleClickOutside);
     return () => {
       document.removeEventListener("click", handleClickOutside);
-      window.removeEventListener("scroll", handleScrollToClose);
+      document.removeEventListener("touchmove", handleTouchMove);
+      document.removeEventListener("touchstart", handleTouchStart);
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, closeMenu]);
+
+  const styleNav: React.CSSProperties =
+    (isMobile && {
+      transform:
+        preventMobileInitWidth && isMenuOpen
+          ? "translateX(0px)"
+          : "translateX(200px)",
+    }) ||
+    {};
+
+  const plusSymbolStyle = (
+    <svg
+      width="10px"
+      height="10px"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      stroke={color}
+    >
+      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
+      <g
+        id="SVGRepo_tracerCarrier"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      ></g>
+      <g id="SVGRepo_iconCarrier">
+        <path
+          d="M4 12H20M12 4V20"
+          stroke={color}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        ></path>
+      </g>
+    </svg>
+  );
+
+  const handleButtonBookingNow = () => {
+    const bookingForm = document.getElementById("booking_form");
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: "smooth" });
+      closeMenu();
+      return;
+    } else {
+      window.location.href = "/contact-us/";
+    }
+  };
 
   return (
-    <header className={styles.header}>
-      <ModalServices
-        isOpen={servicesMenuOpen}
-        onClose={() => setServicesMenuOpen(false)}
-        isMobile={isMobile}
-      />
-      <div className={styles.logo}>TruBeauty Key Spa</div>
-      <nav
-        ref={navRef}
-        className={styles.nav}
-        style={{ width: !isMenuOpen && isMobile ? "0%" : "60%" }}
-      >
-        <a href="/">
+    <header className={styles.header} style={{ backgroundColor, color }}>
+      <a className={styles.logo} href="/">
+        <Image
+          src="https://trubeautykey.com/images/logo_banner_white.png"
+          alt="TruBeauty Key"
+          width={200}
+          height={55}
+          loading="eager"
+        />
+      </a>
+      <nav ref={navRef} className={styles.nav} style={{ ...styleNav }}>
+        <a href="/" style={{ color }}>
           <div className={styles.navLink}>
             <div>Home</div>
           </div>
-          <div className={styles.navLinkClone}>
+          <div className={styles.navLinkClone} style={{ color }}>
             <div>Home</div>
           </div>
           <div className={styles.linkPlusSymbol}>{plusSymbolStyle}</div>
@@ -99,34 +174,42 @@ export default function Header() {
           onClick={() => {
             setServicesMenuOpen(true);
           }}
+          style={{ color }}
+          href="/our-services"
         >
           <div className={styles.navLink}>
             <div>Our Services</div>
           </div>
-          <div className={styles.navLinkClone}>
+          <div className={styles.navLinkClone} style={{ color }}>
             <div>Our Services</div>
           </div>
           <div className={styles.linkPlusSymbol}>{plusSymbolStyle}</div>
         </a>
-        <a href="/about-us">
+        <a href="/about-us" style={{ color }}>
           <div className={styles.navLink}>
             <div>About Us</div>
           </div>
-          <div className={styles.navLinkClone}>
+          <div className={styles.navLinkClone} style={{ color }}>
             <div>About Us</div>
           </div>
           <div className={styles.linkPlusSymbol}>{plusSymbolStyle}</div>
         </a>
-        <a href="/contact-us">
+        <a href="/contact-us" style={{ color }}>
           <div className={styles.navLink}>
             <div>Contact Us</div>
           </div>
-          <div className={styles.navLinkClone}>
+          <div className={styles.navLinkClone} style={{ color }}>
             <div>Contact Us</div>
           </div>
           <div className={styles.linkPlusSymbol}>{plusSymbolStyle}</div>
         </a>
-        <div className={styles.bookButton}>Book Now</div>
+        <div
+          className={styles.bookButton}
+          style={{ border: `2px solid ${color}` }}
+          onClick={handleButtonBookingNow}
+        >
+          Book Now
+        </div>
       </nav>
       <button className={styles.menuButton} onClick={toggleMenu}>
         <div>Menu</div>
@@ -140,30 +223,3 @@ export default function Header() {
     </header>
   );
 }
-
-const plusSymbolStyle = (
-  <svg
-    width="10px"
-    height="10px"
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    stroke="#ffffff"
-  >
-    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-    <g
-      id="SVGRepo_tracerCarrier"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    ></g>
-    <g id="SVGRepo_iconCarrier">
-      <path
-        d="M4 12H20M12 4V20"
-        stroke="#ffffff"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      ></path>
-    </g>
-  </svg>
-);

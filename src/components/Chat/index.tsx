@@ -5,7 +5,6 @@ import instagram from "../../animations/instagram.json";
 import facebook from "../../animations/facebook.json";
 import phone from "../../animations/phone.json";
 
-
 const Chat = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -43,14 +42,12 @@ const Chat = () => {
 
   useEffect(() => {
     const handleScrollToClose = () => {
-      if (isOpen) {
-        setIsOpen(false);
-      }
+      if (isOpen) setIsOpen(false);
     };
-    window.addEventListener("scroll", handleScrollToClose);
-    return () => {
-      window.removeEventListener("scroll", handleScrollToClose);
-    };
+    window.addEventListener("touchmove", handleScrollToClose, {
+      passive: true,
+    });
+    return () => window.removeEventListener("touchmove", handleScrollToClose);
   }, [isOpen]);
 
   const handleClickOutside = (event: MouseEvent) => {

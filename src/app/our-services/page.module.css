@@ -1,0 +1,241 @@
+.body {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* border: blue solid 2px; */
+}
+
+.body::-webkit-scrollbar {
+  display: none;
+}
+.container {
+  height: 100%;
+  /* min-height: 100vh; */
+  /* border: red solid 2px; */
+}
+.header {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  /* border: white solid 2px; */
+  width: 100%;
+}
+.bannerImage {
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  transition: scale 0.5s ease;
+}
+
+.BannerContainer {
+  position: relative;
+  clip-path: ellipse(100% 100% at 50% 0%);
+}
+.HeaderContentContainer {
+  margin: auto;
+  /* border: 1px solid #000000; */
+  width: 50%;
+  padding: 2rem 0;
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.HeaderContentContainer h1 {
+  font-size: 4rem;
+  text-align: center;
+  /* color: var(--primary-color); */
+  padding: 20px 0;
+}
+.HeaderContentContainer p {
+  font-size: 1.1rem;
+  text-align: center;
+  padding-bottom: 20px;
+  font-weight: 300;
+}
+
+.ServicesSection {
+  /* border: #000000 solid 2px; */
+  width: 80%;
+  z-index: 500;
+  margin: 4rem auto;
+  min-height: 50vh;
+}
+
+.serviceIntro {
+  /* border: 1px solid #ff0000; */
+  /* width: 100%; */
+  /* min-height: 50vh; */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  align-items: center;
+  margin: auto;
+}
+.serviceIntro h2 {
+  font-size: 3.5rem;
+  text-align: center;
+  width: 40%;
+  margin-bottom: 2rem;
+  /* border: 1px solid #ff0000; */
+}
+.serviceListContainer {
+  position: relative;
+  /* border: 1px solid #ff0000; */
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow: visible;
+  margin-bottom: 4rem;
+}
+
+.serviceListBackgroundImage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  /* border: 1px solid #0000ff; */
+  transform: translate(-50%, -50%);
+}
+
+.serviceIntro li {
+  list-style-type: none;
+  padding: 5px 0;
+  font-size: 1.2rem;
+  z-index: 1;
+  font-weight: 430;
+  z-index: 200;
+}
+.serviceIntro li:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+.AllServicesSection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+.serviceCard {
+  border: 1px solid #dddddd;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.serviceCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.serviceCard:hover .serviceCardImage {
+  transform: scale(1.05);
+}
+.serviceCardImageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.serviceCardImage {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transform: scale(1.1);
+  transition: transform 0.5s ease;
+}
+.serviceCardTitle {
+  padding: 1.5rem;
+  text-align: center;
+  font-weight: 400;
+}
+.ServiceCommitmentSection {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin: 6rem auto;
+  margin-bottom: 10rem;
+  padding-top: 3rem;
+  width: 80%;
+  position: relative;
+}
+.ServiceCommitmentSection h2 {
+  font-size: 3rem;
+  text-align: center;
+  height: 100%;
+  /* border: 1px solid #000000; */
+  margin: auto 0;
+}
+.ServiceCommitmentSection li {
+  list-style: none;
+  font-size: 1.2rem;
+  font-weight: 400;
+  padding: 8px 0;
+}
+.ServiceCommitmentSection img {
+  position: absolute;
+  top: 0;
+  right: 50%;
+  transform: translateX(50%);
+  object-fit: cover;
+  width: 130%;
+  height: 120%;
+  z-index: -1;
+}
+
+@media screen and (max-width: 768px) {
+  .BannerContainer {
+    clip-path: ellipse(120% 90% at 50% 0%);
+  }
+
+  .HeaderContentContainer {
+    /* border: 1px solid #000000; */
+    width: 80%;
+  }
+  .HeaderContentContainer h1 {
+    font-size: 2.5rem;
+  }
+  .HeaderContentContainer p {
+    font-size: 1rem;
+  }
+  .ServicesSection {
+    width: 95%;
+    margin: 0rem auto;
+  }
+  .serviceIntro {
+    /* border: red solid 1px; */
+  }
+  .serviceIntro h2 {
+    width: 100%;
+    font-size: 2.2rem;
+    text-align: center;
+  }
+  .serviceIntro li {
+    font-size: 1rem;
+    /* border: red solid 1px; */
+    text-align: center;
+  }
+
+  .ServiceCommitmentSection {
+    flex-direction: column-reverse;
+    margin: 0rem auto;
+    margin-bottom: 4rem;
+    width: 95%;
+  }
+  .ServiceCommitmentSection h2 {
+    font-size: 1.8rem;
+  }
+  .ServiceCommitmentSection li {
+    font-size: 1rem;
+    margin-left: 10px;
+    /* text-align: center; */
+  }
+  .ServiceCommitmentSection img {
+    height: 150%;
+  }
+}
